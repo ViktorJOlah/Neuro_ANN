@@ -388,7 +388,7 @@ KERNEL = dict(E_e=0.0, E_i=-80.0, V_ref=-55.0)   # kernel-layer synapses: revers
 
 def run(prep, standard_dir, gain, tstop, out, threads=1, log_every=100, replay_pc=None, probe=0,
         pc_to_in_gain=None, population=None, synapses="kernel", corr=None, front_jit=True,
-        bg_noise=0.0, bg_tau=5.0, probe_v=0, seed=0):
+        bg_noise=0.0, bg_tau=5.0, probe_v=0, seed=0, bg_inh=0.0):
     """Run the hybrid circuit. ``gain`` multiplies every synapse onto a PC; ``pc_to_in_gain`` every
     PC -> interneuron synapse (float or {class: factor}; None = the same as ``gain``, the PR 9 rule). ``replay_pc``: an l23 spikes file whose PC spikes replace the ANN (a
     check of the loop: with the GLIF network's own PC spikes, the interneurons must reproduce it).
@@ -404,7 +404,8 @@ def run(prep, standard_dir, gain, tstop, out, threads=1, log_every=100, replay_p
     ``bg_noise`` (kernel mode, pA at V_ref): a private, balanced fluctuating background onto every PC. Each PC gets
     an excitatory and an inhibitory conductance, each with mean 2·bg_noise and an independent Ornstein-Uhlenbeck
     fluctuation of SD bg_noise (time constant ``bg_tau`` ms), clipped at zero conductance. It adds input variance
-    and conductance without a net drive at V_ref; it is not scaled by ``gain``. ``probe_v``: record the Izhikevich
+    and conductance without a net drive at V_ref; it is not scaled by ``gain``. ``bg_inh`` (pA at V_ref): an extra
+    constant inhibitory conductance onto every PC, to move the mean Vm away from threshold. ``probe_v``: record the Izhikevich
     Vm (mV, V0 + Vs·v) of the first N PCs at 1 ms. ``seed``: seed of the background noise."""
     sys.path.insert(0, os.path.abspath(standard_dir))
     import standard_model as sm
@@ -447,7 +448,7 @@ def run(prep, standard_dir, gain, tstop, out, threads=1, log_every=100, replay_p
                                 kernel=dict(KERNEL, corr=load_corr(corr)) if kernel else None)
     probe_I = np.zeros((T, probe), np.float32)
     probe_V = np.zeros((T, probe_v), np.float32)
-    if bg_noise > 0:
+    if bg_noise > 0 or bg_inh > 0:
         assert kernel, "--bg-noise needs kernel synapses"
         rng = np.random.default_rng(seed); a_ou = np.exp(-1.0 / bg_tau); b_ou = np.sqrt(1 - a_ou ** 2)
         x_e, x_i = rng.standard_normal(n_pc), rng.standard_normal(n_pc)
@@ -466,6 +467,8 @@ def run(prep, standard_dir, gain, tstop, out, threads=1, log_every=100, replay_p
                 x_e = a_ou * x_e + b_ou * rng.standard_normal(n_pc); x_i = a_ou * x_i + b_ou * rng.standard_normal(n_pc)
                 I_e = I_e + np.maximum(bg_noise * (2.0 + x_e), 0.0)
                 I_i = I_i - np.maximum(bg_noise * (2.0 + x_i), 0.0)
+            if bg_inh > 0:
+                I_i = I_i - bg_inh
             I_k = I_e + I_i
         else:
             I_k = gain * (np.asarray(I_ext[k], np.float64) + pp.sum(0))
@@ -514,7 +517,7 @@ def run(prep, standard_dir, gain, tstop, out, threads=1, log_every=100, replay_p
         np.save(os.path.join(out, "probe_current.npy"), probe_I)
     if probe_v:
         np.save(os.path.join(out, "probe_v.npy"), probe_V)
-    info = {"bg_noise": bg_noise, "bg_tau": bg_tau, "seed": seed, "gain": gain, "pc_to_in_gain": pc_to_in_gain, "tstop": tstop, "synapses": synapses,
+    info = {"bg_inh": bg_inh, "bg_noise": bg_noise, "bg_tau": bg_tau, "seed": seed, "gain": gain, "pc_to_in_gain": pc_to_in_gain, "tstop": tstop, "synapses": synapses,
             "kernel": KERNEL if kernel else None, "corr": corr,
             "population": os.path.abspath(population) if population else None, "front_jit": bool(front_jit),
             "wall_s": time.time() - t_start, "timers_s": timers,
@@ -745,6 +748,7 @@ def main(argv=None):
     b.add_argument("--no-front-jit", action="store_true", help="run the CNN-LSTM front end without XLA (try on GPU)")
     b.add_argument("--log-every", type=int, default=100, help="print progress every N ms")
     b.add_argument("--bg-noise", type=float, default=0.0, help="private balanced fluctuating background, pA (see run)")
+    b.add_argument("--bg-inh", type=float, default=0.0, help="extra constant inhibitory conductance, pA at V_ref")
     b.add_argument("--bg-tau", type=float, default=5.0); b.add_argument("--seed", type=int, default=0)
     b.add_argument("--probe-v", type=int, default=0, help="record the Izhikevich v of the first N PCs")
     c = sp.add_parser("tune")
@@ -773,7 +777,7 @@ def main(argv=None):
         run(x.prep, x.standard_dir, x.gain, x.tstop, x.out, x.threads, replay_pc=x.replay_pc, probe=x.probe,
             pc_to_in_gain=parse_gain(x.pc_to_in_gain), population=x.population, synapses=x.synapses, corr=x.corr,
             front_jit=not x.no_front_jit, log_every=x.log_every, bg_noise=x.bg_noise, bg_tau=x.bg_tau,
-            probe_v=x.probe_v, seed=x.seed)
+            probe_v=x.probe_v, seed=x.seed, bg_inh=x.bg_inh)
     elif x.cmd == "report":
         report(x.prep, x.extract_dir, x.reference, x.hybrid_spikes, x.out, x.tune_json, x.tstop,
                previous_spikes=x.previous_spikes)
