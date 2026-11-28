@@ -56,3 +56,24 @@ trials thinned with p = g/10, so every train stays Poisson. The gain drives the 
   part of in vivo Fano is about 0.4, so most of the in vivo Fano (about 1.8) is private to each cell. The model's
   private variability is sub-Poisson (0.34): its cells fire too regularly for a given input.
 - The rate tail is unchanged (top-10% share 0.29), as expected for a gain shared by all cells.
+
+## 3. Adding measured private LGN variability
+
+`code/make_private_drive.py`: real LGd units are over-dispersed even on still trials (Fano 4.6), while the Billeh
+LGN trains are Poisson. For each in vivo LGd unit (726 with >= 10 still trials), the private trial-gain variance is
+(Fano_still − 1)/mean count minus the shared LGd gain variance (0.21²): median 0.10, 90th percentile 0.51, 0 for
+19%. Each Billeh LGN node draws one value from this distribution; on each trial its rate is scaled by the state
+gain times its own Gamma(mean 1) gain with that variance, independent across nodes and trials. Within a trial the
+trains stay Poisson. Run with `DRIVE=private_756029989 bash run_state_trials.sh`.
+
+| | Fano | noise correlation | top-10% share | mean rate (Hz) |
+|---|---|---|---|---|
+| in vivo, all / still | 2.69 / 2.26 | 0.17 / 0.17 | 0.50 | |
+| GLIF, state + private LGN | 0.98 | 0.28 | 0.32 | 1.60 |
+| ANN-PC, state + private LGN | 0.69 | 0.14 | 0.29 | 1.49 |
+
+- Private LGN variability raises ANN-PC Fano from 0.46 to 0.69 and brings noise correlation to 0.14 (in vivo 0.17).
+- Both measured input sources together give about a third of the in vivo Fano. The rest has to arise in the cortex.
+  Each L4/L2/3 cell sums many LGN inputs, so private input variability averages out, and the ANN cells convert
+  input fluctuations into spike-count fluctuations less than GLIF cells do.
+- The rate tail is again unchanged.

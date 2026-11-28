@@ -31,9 +31,13 @@ sets = {"GLIF, Poisson LGN": [f"{V1}/runs/l23_reference_spikes.h5"] + [f"{V1}/tr
         "ANN-PC, Poisson LGN": [f"{V1}/K/standard_inadj3/spikes.h5"] + [f"{V1}/trials/t{k}/hyb/spikes.h5" for k in range(1, 10)],
         "GLIF, LGN state drive": [f"{V1}/{drive}/t{k}/streams/l23_reference_spikes.h5" for k in range(10)],
         "ANN-PC, LGN state drive": [f"{V1}/{drive}/t{k}/hyb/spikes.h5" for k in range(10)]}
+priv = drive.replace("state_", "private_")
+if os.path.exists(f"{V1}/{priv}/t9/hyb/spikes.h5"):
+    sets["GLIF, LGN state + private"] = [f"{V1}/{priv}/t{k}/streams/l23_reference_spikes.h5" for k in range(10)]
+    sets["ANN-PC, LGN state + private"] = [f"{V1}/{priv}/t{k}/hyb/spikes.h5" for k in range(10)]
 res, ffs = {}, {}
 for k, fl in sets.items():
-    res[k], ffs[k] = stats(np.stack([counts(f) for f in fl]), g if "state" in k else None)
+    res[k], ffs[k] = stats(np.stack([counts(f) for f in fl]), g if "LGN state" in k else None)
 os.makedirs(f"{HERE}/results", exist_ok=True)
 json.dump(dict(drive=drive, lgn_gains=g.tolist(), results=res), open(f"{HERE}/results/model_fano_{drive}.json", "w"), indent=1)
 np.savez(f"{HERE}/results/model_fano_{drive}.npz", **{k.replace(" ", "_").replace(",", ""): v for k, v in ffs.items()})
