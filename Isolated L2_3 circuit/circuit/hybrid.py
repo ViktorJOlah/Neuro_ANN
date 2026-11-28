@@ -387,7 +387,8 @@ KERNEL = dict(E_e=0.0, E_i=-80.0, V_ref=-55.0)   # kernel-layer synapses: revers
 
 
 def run(prep, standard_dir, gain, tstop, out, threads=1, log_every=100, replay_pc=None, probe=0,
-        pc_to_in_gain=None, population=None, synapses="kernel", corr=None, front_jit=True):
+        pc_to_in_gain=None, population=None, synapses="kernel", corr=None, front_jit=True,
+        bg_noise=0.0, bg_tau=5.0, probe_v=0, seed=0):
     """Run the hybrid circuit. ``gain`` multiplies every synapse onto a PC; ``pc_to_in_gain`` every
     PC -> interneuron synapse (float or {class: factor}; None = the same as ``gain``, the PR 9 rule). ``replay_pc``: an l23 spikes file whose PC spikes replace the ANN (a
     check of the loop: with the GLIF network's own PC spikes, the interneurons must reproduce it).
@@ -399,7 +400,12 @@ def run(prep, standard_dir, gain, tstop, out, threads=1, log_every=100, replay_p
     end sees no current). "current" is the PR 9 path: the summed current through the 64 ms front end.
     ``corr``: calibration.json for the Standard's correction when no population is given.
     ``front_jit``: XLA-compile the CNN-LSTM front end (the default). On some GPUs the non-XLA path,
-    which can use cuDNN's fused LSTM, is faster; both give the same model."""
+    which can use cuDNN's fused LSTM, is faster; both give the same model.
+    ``bg_noise`` (kernel mode, pA at V_ref): a private, balanced fluctuating background onto every PC. Each PC gets
+    an excitatory and an inhibitory conductance, each with mean 2·bg_noise and an independent Ornstein-Uhlenbeck
+    fluctuation of SD bg_noise (time constant ``bg_tau`` ms), clipped at zero conductance. It adds input variance
+    and conductance without a net drive at V_ref; it is not scaled by ``gain``. ``probe_v``: record the Izhikevich
+    Vm (mV, V0 + Vs·v) of the first N PCs at 1 ms. ``seed``: seed of the background noise."""
     sys.path.insert(0, os.path.abspath(standard_dir))
     import standard_model as sm
     from .pc_layer import BatchedStandard
@@ -440,6 +446,11 @@ def run(prep, standard_dir, gain, tstop, out, threads=1, log_every=100, replay_p
         cells = BatchedStandard(sm.load(standard_dir), n_pc, I_first=gain * np.asarray(I_ext[0], np.float32), jit=front_jit,
                                 kernel=dict(KERNEL, corr=load_corr(corr)) if kernel else None)
     probe_I = np.zeros((T, probe), np.float32)
+    probe_V = np.zeros((T, probe_v), np.float32)
+    if bg_noise > 0:
+        assert kernel, "--bg-noise needs kernel synapses"
+        rng = np.random.default_rng(seed); a_ou = np.exp(-1.0 / bg_tau); b_ou = np.sqrt(1 - a_ou ** 2)
+        x_e, x_i = rng.standard_normal(n_pc), rng.standard_normal(n_pc)
     pc_spk, in_spk = [], []
     I_mean = np.zeros(T, np.float32)
     timers = dict(pc=0.0, nest=0.0, route=0.0)
@@ -451,6 +462,10 @@ def run(prep, standard_dir, gain, tstop, out, threads=1, log_every=100, replay_p
             I_i = gain * (np.asarray(I_ext_i[k], np.float64) + pp[1])
             if in_scale is not None:
                 I_e, I_i = I_e * in_scale, I_i * in_scale
+            if bg_noise > 0:
+                x_e = a_ou * x_e + b_ou * rng.standard_normal(n_pc); x_i = a_ou * x_i + b_ou * rng.standard_normal(n_pc)
+                I_e = I_e + np.maximum(bg_noise * (2.0 + x_e), 0.0)
+                I_i = I_i - np.maximum(bg_noise * (2.0 + x_i), 0.0)
             I_k = I_e + I_i
         else:
             I_k = gain * (np.asarray(I_ext[k], np.float64) + pp.sum(0))
@@ -464,6 +479,8 @@ def run(prep, standard_dir, gain, tstop, out, threads=1, log_every=100, replay_p
         else:
             fired = np.flatnonzero(cells.step_kernel(I_e, I_i) if kernel else cells.step(I_k))
             t_spk = np.full(len(fired), k + 1.0)
+            if probe_v:
+                probe_V[k] = float(cells.V0) + float(cells.Vs) * cells.v.numpy()[:probe_v] if hasattr(cells, "v") else np.nan
         t1 = time.time()
         nest_part.set_pc_spikes(fired, t_spk)
         idx_in, ts_in = nest_part.run_ms()
@@ -495,7 +512,9 @@ def run(prep, standard_dir, gain, tstop, out, threads=1, log_every=100, replay_p
     np.save(os.path.join(out, "pc_mean_input_current.npy"), I_mean)
     if probe:
         np.save(os.path.join(out, "probe_current.npy"), probe_I)
-    info = {"gain": gain, "pc_to_in_gain": pc_to_in_gain, "tstop": tstop, "synapses": synapses,
+    if probe_v:
+        np.save(os.path.join(out, "probe_v.npy"), probe_V)
+    info = {"bg_noise": bg_noise, "bg_tau": bg_tau, "seed": seed, "gain": gain, "pc_to_in_gain": pc_to_in_gain, "tstop": tstop, "synapses": synapses,
             "kernel": KERNEL if kernel else None, "corr": corr,
             "population": os.path.abspath(population) if population else None, "front_jit": bool(front_jit),
             "wall_s": time.time() - t_start, "timers_s": timers,
@@ -725,6 +744,9 @@ def main(argv=None):
     b.add_argument("--corr", help="calibration.json with the Standard's membrane correction (kernel mode, no population)")
     b.add_argument("--no-front-jit", action="store_true", help="run the CNN-LSTM front end without XLA (try on GPU)")
     b.add_argument("--log-every", type=int, default=100, help="print progress every N ms")
+    b.add_argument("--bg-noise", type=float, default=0.0, help="private balanced fluctuating background, pA (see run)")
+    b.add_argument("--bg-tau", type=float, default=5.0); b.add_argument("--seed", type=int, default=0)
+    b.add_argument("--probe-v", type=int, default=0, help="record the Izhikevich v of the first N PCs")
     c = sp.add_parser("tune")
     c.add_argument("--prep", required=True); c.add_argument("--standard-dir", required=True)
     c.add_argument("--reference", required=True); c.add_argument("--out", required=True)
@@ -750,7 +772,8 @@ def main(argv=None):
     elif x.cmd == "run":
         run(x.prep, x.standard_dir, x.gain, x.tstop, x.out, x.threads, replay_pc=x.replay_pc, probe=x.probe,
             pc_to_in_gain=parse_gain(x.pc_to_in_gain), population=x.population, synapses=x.synapses, corr=x.corr,
-            front_jit=not x.no_front_jit, log_every=x.log_every)
+            front_jit=not x.no_front_jit, log_every=x.log_every, bg_noise=x.bg_noise, bg_tau=x.bg_tau,
+            probe_v=x.probe_v, seed=x.seed)
     elif x.cmd == "report":
         report(x.prep, x.extract_dir, x.reference, x.hybrid_spikes, x.out, x.tune_json, x.tstop,
                previous_spikes=x.previous_spikes)
