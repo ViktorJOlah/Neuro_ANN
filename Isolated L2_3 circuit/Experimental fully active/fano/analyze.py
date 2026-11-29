@@ -24,7 +24,7 @@ res = {"GLIF (same cells, same trials)": stats(G)}
 for v in ("vivo", "vitro"):
     for cd in sorted(glob.glob(f"{D}/{v}/*/")):
         name = os.path.basename(cd.rstrip("/"))
-        fs = [[f"{cd}/{'control_a1' if name == 'control' else 'ampa_only_a' + name.split('_')[1]}_cell{c}_t{k}.npz" for k in range(K)] for c in cells]
+        fs = [[f"{cd}/{'control_a1' if name.startswith('control') else 'ampa_only_a' + name.split('_')[1]}_cell{c}_t{k}.npz" for k in range(K)] for c in cells]
         if not all(os.path.exists(f) for r in fs for f in r):
             continue
         C = np.zeros((len(cells), K)); nb = ns = 0
