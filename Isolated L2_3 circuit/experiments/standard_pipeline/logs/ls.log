@@ -1,0 +1,20 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796182340.493982    2236 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796182340.528116    2236 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI AVX512_BF16 AVX512_FP16 AVX_VNNI AMX_TILE AMX_INT8 AMX_BF16 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796182341.410999    2236 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+  square train: 36346 samples  3s
+  noise train: 58725 samples  10s
+  ramp train: 16500 samples  14s
+LS solution: {'s_na': 0.594, 's_sk': 0.541, 's_kv': 0.132, 's_bk': 0.0, 's_kp': 0.826, 's_im': 7.26, 's_ih': 0.0, 'b': 8.79, 'd': -20.0} weighted RMS base 2.953 -> LS 1.284
+  NM 1 loss 1.7204 {'V_th': -39.84, 'c_mV': -46.33, 'b_na': 11.79} isi nan  17s
+  NM 26 loss 40.6640 {'V_th': -40.04, 'c_mV': -46.01, 'b_na': 11.99} isi nan  50s
+  NM 51 loss 1.7037 {'V_th': -40.25, 'c_mV': -46.33, 'b_na': 12.06} isi nan  83s
+  NM 76 loss 1.6782 {'V_th': -40.17, 'c_mV': -46.27, 'b_na': 12.05} isi nan  116s
+  NM 101 loss 1.6763 {'V_th': -40.17, 'c_mV': -46.27, 'b_na': 12.04} isi nan  149s
+WARNING:tensorflow:5 out of the last 5 calls to <bound method BranchCell.run of <spiking_branches.BranchCell object at 0x7f0d766f57f0>> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+WARNING:tensorflow:6 out of the last 6 calls to <bound method BranchCell.run of <spiking_branches.BranchCell object at 0x7f0d766f57f0>> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+{"square": {"vm_rmse_clipped_mV": 3.343, "gamma": 0.084, "ev": -0.82, "count_abs_err": 1.222, "count_bias": 1.222, "n_true": 23, "n_model": 34}, "noise": {"vm_rmse_clipped_mV": 3.198, "gamma": 0.304, "ev": 0.442, "count_abs_err": 9.333, "count_bias": 9.333, "n_true": 164, "n_model": 192}, "ramp": {"vm_rmse_clipped_mV": 2.44, "gamma": 0.165, "ev": 0.07, "count_abs_err": 10.0, "count_bias": -10.0, "n_true": 11, "n_model": 1}}
+done {'ln_s_kv': -2.023, 'b_kv': 0.0, 'ln_s_bk': -27.631, 'b_bk': 0.0, 'ln_s_kp': -0.191, 'b_kp': 0.0, 'ln_s_im': 1.982, 'b_im': 0.0, 'ln_s_ih': -27.631, 'b_ih': 0.0, 'V_th': -40.169, 'c_mV': -46.265, 'd': -20.0, 'ln_s_na': -0.521, 'b_na': 12.041, 'b_sk': 0.0, 'ln_s_ca': 0.306, 'ln_s_sk': -0.615, 'th_k': 0.0, 'th_d': 0.0, 'th_tau': 30.0}
+stage ls total 180s

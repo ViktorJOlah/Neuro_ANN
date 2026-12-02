@@ -1,0 +1,21 @@
+metric,"ANN, full Standard pipeline (new)","ANN, shortcut + timing refit (PR 13)","ANN, shortcut (PR 11)",Allen all-active NEURON,Allen GLIF1 (LIF),Allen GLIF3 (LIF-ASC)
+Noise 2: Γ (±4 ms) ↑,0.281,0.128,0.082,0.245,0.306,0.177
+Noise 2: Γ / repeat Γ ↑,0.463,0.211,0.134,0.404,0.505,0.292
+Noise 2: spike-train EV / ceiling ↑,0.632,0.378,0.103,0.569,0.573,0.266
+Noise 2: |spike-count error| ↓,9.333,3.333,9.667,7.333,15.667,9.667
+Noise 2: count bias,9.333,3.333,-9.667,7.333,-15.667,-9.667
+Noise 2: van Rossum per spike ↓,0.107,0.114,0.115,0.109,0.098,0.109
+Noise 2: Vm EV away from spikes ↑,0.968,0.986,0.979,0.899,0.983,0.922
+Noise 2: Vm RMSE away from spikes (mV) ↓,2.754,1.334,1.628,4.375,1.531,3.003
+Noise 2: clipped Vm RMSE (mV) ↓,3.965,3.472,3.859,5.599,6.103,8.705
+Noise 2: mean-ISI rel. error ↓,0.150,0.062,0.218,0.120,0.635,0.220
+Noise 2: ISI CV error ↓,0.236,0.197,0.362,0.014,3.023,0.310
+Square: Vm EV away from spikes ↑,0.966,0.976,0.970,0.732,0.931,0.818
+Square: Vm RMSE away from spikes (mV) ↓,2.252,1.850,2.029,3.462,2.837,3.020
+Square: subthreshold steady-state error (mV) ↓,1.738,1.011,1.072,3.817,3.036,2.129
+Square: |spike-count error| ↓,1.222,0.444,0.667,0.444,2.556,0.889
+Square: first-spike latency error (ms) ↓,19.640,30.010,50.010,22.443,nan,7.845
+Square: Γ,0.084,-0.035,-0.033,0.032,0.000,0.087
+Ramp: |spike-count error| ↓,11.000,11.000,11.000,11.000,11.000,11.000
+Ramp: Vm RMSE away from spikes (mV) ↓,2.251,2.822,2.912,3.721,5.036,2.860
+Ramp: first-spike time error (ms) ↓,nan,nan,nan,nan,nan,nan

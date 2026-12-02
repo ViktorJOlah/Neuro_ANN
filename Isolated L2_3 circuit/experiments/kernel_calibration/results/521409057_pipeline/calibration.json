@@ -1,0 +1,29 @@
+{
+ "cell": "521409057",
+ "model_dir": "../standard_pipeline/results/521409057/model",
+ "rheobase_pA": 200.0,
+ "correction": {
+  "k0": 0.9996543526649475,
+  "c1": 0.0005205414490774274,
+  "tau1": 5.6909499168396,
+  "c2": -0.00014797017502132803,
+  "tau2": 54.67827224731445
+ },
+ "best_iter": 149,
+ "test": {
+  "rmse_mV": 0.0009424338932149112,
+  "rough_ratio": 0.9997483491897583,
+  "spikes_model": 2,
+  "spikes_target": 2,
+  "sd_target_mV": 6.02340030670166
+ },
+ "test_no_correction": {
+  "rmse_mV": 0.0010787517530843616,
+  "rough_ratio": 0.9999579191207886,
+  "spikes_model": 2,
+  "spikes_target": 2,
+  "sd_target_mV": 6.02340030670166
+ },
+ "iters": 150,
+ "wall_s": 516.4887635707855
+}

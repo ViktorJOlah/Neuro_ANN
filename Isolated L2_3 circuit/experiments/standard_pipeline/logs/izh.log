@@ -1,0 +1,36 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796177204.532407     708 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796177204.566364     708 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI AVX512_BF16 AVX512_FP16 AVX_VNNI AMX_TILE AMX_INT8 AMX_BF16 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796177205.579381     708 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+/home/user/neuro_ann/Isolated L2_3 circuit/experiments/standard_pipeline/pipeline.py:170: RuntimeWarning: Mean of empty slice
+  e = np.nanmean((base.simulate_np(s["I"], q) - s["V"])[:, SKIP:] ** 2)
+init {'g': 0.036605158836234206, 'I0': -308.30429089408346, 'V0': 134.34323400009183, 'Vs': 2.950455015289914, 'b': 0.32835629637772634, 'time_scale': 0.03162277660168379, 'a': 1.0} rheobase model 210.0 pA (cell 210 pA)
+izh it    0  val RMSE   1.102 mV  11s
+izh it   25  val RMSE   0.809 mV  32s
+izh it   50  val RMSE   0.584 mV  54s
+izh it   75  val RMSE   0.581 mV  74s
+izh it  100  val RMSE   0.816 mV  94s
+izh it  125  val RMSE   1.005 mV  115s
+izh it  150  val RMSE   0.943 mV  136s
+izh it  175  val RMSE   1.001 mV  157s
+izh it  200  val RMSE   0.505 mV  178s
+izh it  225  val RMSE   1.012 mV  198s
+izh it  250  val RMSE   0.630 mV  219s
+izh it  275  val RMSE   0.595 mV  239s
+izh it  300  val RMSE   0.483 mV  260s
+izh it  325  val RMSE   0.645 mV  281s
+izh it  350  val RMSE   0.472 mV  301s
+izh it  375  val RMSE   0.613 mV  322s
+izh it  400  val RMSE   1.012 mV  343s
+izh it  425  val RMSE   1.143 mV  364s
+izh it  450  val RMSE   0.502 mV  385s
+izh it  475  val RMSE   0.703 mV  407s
+izh it  500  val RMSE   0.557 mV  428s
+izh it  525  val RMSE   0.460 mV  448s
+izh it  550  val RMSE   1.237 mV  468s
+izh it  575  val RMSE   0.435 mV  488s
+izh it  600  val RMSE   0.687 mV  507s
+izh done {'a': 2.7323391437530518, 'b': 0.3283562958240509, 'c': -65.0, 'd': 8.0, 'time_scale': 0.044457122683525085, 'g': 0.03660516068339348, 'I0': -308.3042907714844, 'V0': 131.6687774658203, 'Vs': 2.9253928661346436, 'dt': 1.0, 'n_substeps': 2, 'rheobase_pA': 210.0010238132793} best val RMSE 0.435 mV
+stage izh total 511s

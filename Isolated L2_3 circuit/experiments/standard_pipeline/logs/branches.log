@@ -1,0 +1,45 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796179443.792268    1514 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796179443.823525    1514 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI AVX512_BF16 AVX512_FP16 AVX_VNNI AMX_TILE AMX_INT8 AMX_BF16 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796179444.824759    1514 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+stage-1 terms: Vm 11.94 mV^2, vR 0.0511, count 13.50
+branches eval     1 loss 5.3083 best 5.3083  2s
+branches eval    51 loss 5.2673 best 4.7550  98s
+branches eval   101 loss 4.2005 best 4.1603  193s
+branches eval   151 loss 3.6048 best 3.4150  289s
+branches eval   201 loss 3.1800 best 3.1800  386s
+branches eval   251 loss 3.1890 best 3.0989  482s
+branches eval   301 loss 3.1303 best 3.0989  577s
+branches eval   351 loss 3.1025 best 3.0816  673s
+branches eval   401 loss 3.0762 best 3.0754  768s
+branches eval   451 loss 3.0664 best 3.0664  864s
+start 0: loss 3.0618 (500 evals); best 3.0618
+branches eval   501 loss 2.8820 best 2.8820  961s
+branches eval   551 loss 2.3042 best 2.2312  1059s
+branches eval   601 loss 2.1803 best 2.1596  1160s
+branches eval   651 loss 2.1058 best 1.9134  1256s
+branches eval   701 loss 2.1691 best 1.9134  1351s
+branches eval   751 loss 1.9573 best 1.9134  1443s
+branches eval   801 loss 1.9002 best 1.9002  1536s
+branches eval   851 loss 1.8930 best 1.8922  1628s
+branches eval   901 loss 1.8754 best 1.8730  1723s
+branches eval   951 loss 1.8664 best 1.8650  1817s
+start 1: loss 1.8650 (500 evals); best 1.8650
+branches eval  1001 loss 3.5642 best 1.8650  1911s
+branches eval  1051 loss 3.0108 best 1.8650  2005s
+branches eval  1101 loss 2.8971 best 1.8650  2098s
+branches eval  1151 loss 2.7352 best 1.8650  2193s
+branches eval  1201 loss 2.6772 best 1.8650  2288s
+branches eval  1251 loss 2.6100 best 1.8650  2382s
+branches eval  1301 loss 2.5759 best 1.8650  2476s
+branches eval  1351 loss 2.5094 best 1.8650  2573s
+branches eval  1401 loss 2.3373 best 1.8650  2671s
+branches eval  1451 loss 2.2432 best 1.8650  2767s
+start 2: loss 2.1826 (500 evals); best 1.8650
+WARNING:tensorflow:5 out of the last 5 calls to <bound method BranchCell.run of <spiking_branches.BranchCell object at 0x7fe8cd4f97f0>> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+WARNING:tensorflow:6 out of the last 6 calls to <bound method BranchCell.run of <spiking_branches.BranchCell object at 0x7fe8cd4f97f0>> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+{"square": {"vm_rmse_clipped_mV": 4.125, "gamma": 0.099, "ev": -0.657, "count_abs_err": 1.222, "count_bias": -0.111, "n_true": 23, "n_model": 22}, "noise": {"vm_rmse_clipped_mV": 3.822, "gamma": 0.252, "ev": 0.295, "count_abs_err": 16.667, "count_bias": -16.667, "n_true": 164, "n_model": 114}, "ramp": {"vm_rmse_clipped_mV": 2.621, "gamma": -0.002, "ev": -0.105, "count_abs_err": 10.0, "count_bias": -10.0, "n_true": 11, "n_model": 1}}
+branches done {'V_th': -41.339, 'c_mV': -40.326, 'd': 19.616, 'ln_s_na': -1.48, 'b_na': -0.238, 'b_sk': 7.065, 'ln_s_ca': 0.306, 'ln_s_kv': -1.49, 'b_kv': 2.882, 'ln_s_bk': -2.022, 'b_bk': 3.39, 'ln_s_sk': 0.0, 'ln_s_kp': -30.0, 'b_kp': 0.0, 'ln_s_im': -30.0, 'b_im': 0.0, 'ln_s_ih': -30.0, 'b_ih': 0.0, 'th_k': 0.0, 'th_d': 0.0, 'th_tau': 30.0}
+stage branches total 2893s
