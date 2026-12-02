@@ -1,0 +1,21 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796182703.629935    2434 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796182703.664591    2434 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI AVX512_BF16 AVX512_FP16 AVX_VNNI AMX_TILE AMX_INT8 AMX_BF16 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796182704.644612    2434 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+export check, max |dx| = 0.0
+test sweep 6 (Ramp, 800 pA): spikes 11 -> 0
+test sweep 31 (Long Square, -90 pA): spikes 0 -> 0
+test sweep 34 (Long Square, -30 pA): spikes 0 -> 0
+test sweep 37 (Long Square, 30 pA): spikes 0 -> 0
+test sweep 40 (Long Square, 90 pA): spikes 0 -> 0
+test sweep 43 (Long Square, 150 pA): spikes 0 -> 0
+test sweep 47 (Long Square, 230 pA): spikes 7 -> 10
+test sweep 50 (Long Square, 290 pA): spikes 13 -> 15
+test sweep 54 (Long Square, 200 pA): spikes 0 -> 3
+test sweep 56 (Long Square, 210 pA): spikes 3 -> 6
+test sweep 60 (Noise 2, 495 pA): spikes 55 -> 64
+test sweep 64 (Noise 2, 495 pA): spikes 55 -> 64
+test sweep 66 (Noise 2, 495 pA): spikes 54 -> 64
+stage export total 40s

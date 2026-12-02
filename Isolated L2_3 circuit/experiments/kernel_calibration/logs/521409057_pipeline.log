@@ -1,0 +1,42 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796182774.711876    2511 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796182774.748052    2511 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI AVX512_BF16 AVX512_FP16 AVX_VNNI AMX_TILE AMX_INT8 AMX_BF16 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796182775.786599    2511 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[521409057    12s] rheobase 200 pA
+[521409057    28s] no correction: validation RMSE 0.001 mV
+W0000 00:00:1796182812.774317    2511 type_inference.cc:346] Type inference failed. This indicates an invalid graph that escaped type checking. Error message: INVALID_ARGUMENT: expected compatible input types, but input 1:
+goo.gle/debugproto   
+type_id: TFT_OPTIONAL
+args {
+  type_id: TFT_PRODUCT
+  args {
+    type_id: TFT_TENSOR
+    args {
+      type_id: TFT_FLOAT
+    }
+  }
+}
+ is neither a subtype nor a supertype of the combined inputs preceding it:
+goo.gle/debugproto   
+type_id: TFT_OPTIONAL
+args {
+  type_id: TFT_PRODUCT
+  args {
+    type_id: TFT_TENSOR
+    args {
+      type_id: TFT_INT32
+    }
+  }
+}
+
+	for Tuple type infernce function 0
+	while inferring type of node 'while/body/_1/while/cond/output/_9089'
+[521409057   121s] it 24 loss 0.0006 val 0.041 {'k0': 1.0, 'c1': 0.002, 'tau1': 5.574, 'c2': 0.005, 'tau2': 53.439}
+[521409057   199s] it 49 loss 0.0000 val 0.002 {'k0': 1.0, 'c1': 0.001, 'tau1': 5.679, 'c2': -0.0, 'tau2': 54.557}
+[521409057   280s] it 74 loss 0.0000 val 0.003 {'k0': 1.0, 'c1': 0.001, 'tau1': 5.691, 'c2': -0.0, 'tau2': 54.671}
+[521409057   358s] it 99 loss 0.0000 val 0.002 {'k0': 1.0, 'c1': 0.0, 'tau1': 5.691, 'c2': -0.0, 'tau2': 54.678}
+[521409057   436s] it 124 loss 0.0000 val 0.001 {'k0': 1.0, 'c1': 0.001, 'tau1': 5.691, 'c2': -0.0, 'tau2': 54.678}
+[521409057   514s] it 149 loss 0.0000 val 0.001 {'k0': 1.0, 'c1': 0.001, 'tau1': 5.691, 'c2': -0.0, 'tau2': 54.678}
+[521409057   516s] fit {'rmse_mV': 0.0009424338932149112, 'rough_ratio': 0.9997483491897583, 'spikes_model': 2, 'spikes_target': 2, 'sd_target_mV': 6.02340030670166} no correction {'rmse_mV': 0.0010787517530843616, 'rough_ratio': 0.9999579191207886, 'spikes_model': 2, 'spikes_target': 2, 'sd_target_mV': 6.02340030670166}

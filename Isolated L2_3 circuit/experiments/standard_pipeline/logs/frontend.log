@@ -1,0 +1,22 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796177737.469307     888 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796177737.509226     888 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI AVX512_BF16 AVX512_FP16 AVX_VNNI AMX_TILE AMX_INT8 AMX_BF16 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796177738.455134     888 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+training pool: 25 pieces (0.89 min), val 5, padded to 3000 ms; protocols {'square': 13, 'ramp': 6, 'noise': 6}
+frontend it    0  val RMSE   0.434 mV  8s
+frontend it   50  val RMSE   1.029 mV  147s
+frontend it  100  val RMSE   1.391 mV  285s
+frontend it  150  val RMSE   0.973 mV  423s
+frontend it  200  val RMSE   1.067 mV  562s
+frontend it  250  val RMSE   0.973 mV  699s
+frontend it  300  val RMSE   1.179 mV  835s
+frontend it  350  val RMSE   1.050 mV  970s
+frontend it  400  val RMSE   1.565 mV  1105s
+frontend it  450  val RMSE   2.009 mV  1241s
+frontend it  500  val RMSE   2.245 mV  1376s
+frontend it  550  val RMSE   1.433 mV  1512s
+frontend it  600  val RMSE   1.141 mV  1647s
+frontend done, best val RMSE 0.434 mV
+stage frontend total 1648s

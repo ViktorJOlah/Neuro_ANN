@@ -1,0 +1,22 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796179399.844895    1485 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796179399.883144    1485 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI AVX512_BF16 AVX512_FP16 AVX_VNNI AMX_TILE AMX_INT8 AMX_BF16 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796179400.880773    1485 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+spike eval    1 loss 2.1000  q [-40. -46.   8.]  0s
+spike eval   11 loss 1.8244  q [-40.68 -47.85  11.09]  3s
+spike eval   21 loss 1.6616  q [-41.61 -45.96  13.86]  5s
+spike eval   31 loss 1.6095  q [-42.82 -43.92  18.92]  8s
+spike eval   41 loss 1.5849  q [-42.57 -42.07  20.28]  10s
+spike eval   51 loss 1.5749  q [-42.66 -42.15  19.8 ]  12s
+spike eval   61 loss 1.5704  q [-42.72 -41.71  20.39]  15s
+spike eval   71 loss 1.5652  q [-42.65 -41.76  20.36]  18s
+spike eval   81 loss 1.5619  q [-42.68 -41.46  20.64]  20s
+spike eval   91 loss 1.5617  q [-42.68 -41.51  20.58]  22s
+spike eval  101 loss 1.5613  q [-42.67 -41.5   20.58]  25s
+WARNING:tensorflow:5 out of the last 5 calls to <bound method SpikingCell.run of <spiking.SpikingCell object at 0x7f323f2bf380>> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+WARNING:tensorflow:6 out of the last 6 calls to <bound method SpikingCell.run of <spiking.SpikingCell object at 0x7f323f2bf380>> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+{"square": {"vm_rmse_clipped_mV": 3.134, "gamma": 0.017, "ev": -0.181, "count_abs_err": 1.111, "count_bias": 0.889, "n_true": 23, "n_model": 31}, "noise": {"vm_rmse_clipped_mV": 2.723, "gamma": 0.273, "ev": 0.129, "count_abs_err": 37.333, "count_bias": 37.333, "n_true": 164, "n_model": 276}, "ramp": {"vm_rmse_clipped_mV": 3.617, "gamma": 0.0, "ev": 0.0, "count_abs_err": 11.0, "count_bias": -11.0, "n_true": 11, "n_model": 0}}
+spike done {'V_th': -42.6752395483272, 'c_mV': -41.47184839090694, 'd': 20.609093733267287}
+stage spike total 41s
