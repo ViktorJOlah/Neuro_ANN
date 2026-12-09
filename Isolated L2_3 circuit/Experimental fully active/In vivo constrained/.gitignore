@@ -1,6 +1,0 @@
-x86_64/
-arm64/
-__pycache__/
-*.pyc
-results/invivo/*.npz
-results/smith/*.npz
